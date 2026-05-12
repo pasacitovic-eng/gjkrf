@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Унострой</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-bg" aria-hidden="true">
+      <div class="crane"></div>
+      <div class="dust dust-a"></div>
+      <div class="dust dust-b"></div>
+      <div class="tape tape-top"></div>
+      <div class="tape tape-bottom"></div>
+    </div>
+
+    <main class="app">
+      <section id="startScreen" class="screen start-screen">
+        <div class="brand-block">
+          <div class="brand-badge">настольная стройка</div>
+          <h1>Унострой</h1>
+          <p>Кто не успел — тот штукатурит!</p>
+        </div>
+
+        <div class="start-panel">
+          <div class="mode-tabs" role="group" aria-label="Режим игры">
+            <button id="offlineMode" class="mode-tab active" type="button">За одним столом</button>
+            <button id="onlineMode" class="mode-tab" type="button">Онлайн-комната</button>
+          </div>
+          <label class="field">
+            <span>Игроков на объекте</span>
+            <select id="playerCount">
+              <option value="2">2 игрока</option>
+              <option value="3">3 игрока</option>
+              <option value="4" selected>4 игрока</option>
+              <option value="5">5 игроков</option>
+              <option value="6">6 игроков</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Ваше имя</span>
+            <input id="playerName" value="Бригадир" maxlength="16" />
+          </label>
+          <div id="onlinePanel" class="online-panel hidden">
+            <label class="field">
+              <span>Код комнаты</span>
+              <input id="roomCode" placeholder="Например: KRAN42" maxlength="8" />
+            </label>
+            <div class="online-actions">
+              <button id="createRoom" class="secondary-btn" type="button">Создать</button>
+              <button id="joinRoom" class="secondary-btn" type="button">Войти</button>
+            </div>
+            <div id="onlineStatus" class="online-status">Онлайн работает через сервер проекта на localhost.</div>
+            <div id="inviteBox" class="invite-box hidden">
+              <span>Ссылка для друзей</span>
+              <input id="inviteLink" readonly />
+              <button id="copyInvite" class="secondary-btn" type="button">Скопировать</button>
+            </div>
+            <div id="onlineRoster" class="online-roster"></div>
+          </div>
+          <button id="startGame" class="primary-btn">Начать смену</button>
+        </div>
+
+        <div class="rule-board">
+          <h2>Правила объекта</h2>
+          <div class="rules-grid">
+            <div><b>Кирпичи</b><span>красная категория</span></div>
+            <div><b>Бетон</b><span>синяя категория</span></div>
+            <div><b>Электрика</b><span>желтая категория</span></div>
+            <div><b>Сантехника</b><span>зеленая категория</span></div>
+            <div><b>Подвези материалы</b><span>+2 и пропуск хода</span></div>
+            <div><b>Смена бригады</b><span>разворот очереди</span></div>
+            <div><b>Техника сломалась</b><span>следующий отдыхает</span></div>
+            <div><b>Прораб</b><span>выбор категории</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen hidden">
+        <header class="game-header">
+          <div>
+            <span class="brand-mini">Унострой</span>
+            <h2 id="turnTitle">Смена начинается</h2>
+            <div id="roomBadge" class="room-badge hidden"></div>
+          </div>
+          <div class="header-actions">
+            <button id="soundToggle" class="icon-btn" title="Звук">♪</button>
+            <button id="rulesToggle" class="secondary-btn">Правила</button>
+            <button id="restartGame" class="secondary-btn">Рестарт</button>
+          </div>
+        </header>
+
+        <div id="rulesDrawer" class="rules-drawer hidden">
+          <b>Как ходить:</b> кладите карту той же категории или того же типа. Если хода нет, берите карту со склада. Черные карты позволяют выбрать новую категорию.
+        </div>
+
+        <section id="players" class="players"></section>
+
+        <section class="table-zone">
+          <div id="effectLayer" class="effect-layer" aria-hidden="true"></div>
+          <div class="deck-area">
+            <button id="drawCard" class="deck-card" title="Взять карту">
+              <span>Склад</span>
+              <b id="deckCount">0</b>
+            </button>
+            <div class="hint" id="hintText">Подберите карту по категории или типу.</div>
+          </div>
+          <div class="discard-area">
+            <div id="discardCard" class="card big-card"></div>
+            <div id="currentCategory" class="category-pill">Категория</div>
+          </div>
+          <aside class="site-radio">
+            <b>Рация объекта</b>
+            <div id="log" class="log"></div>
+          </aside>
+        </section>
+
+        <section class="hand-wrap">
+          <div class="hand-head">
+            <h3>Ваша рука</h3>
+            <span id="handHelp">Выберите карту для сброса</span>
+          </div>
+          <div id="hand" class="hand"></div>
+        </section>
+      </section>
+
+      <section id="winScreen" class="screen win-screen hidden">
+        <div class="confetti" aria-hidden="true"></div>
+        <div class="win-card">
+          <span class="brand-badge">объект сдан</span>
+          <h2 id="winnerTitle">Победа!</h2>
+          <p id="winnerText">Смета закрыта, бригада довольна.</p>
+          <button id="playAgain" class="primary-btn">Новая партия</button>
+        </div>
+      </section>
+
+      <dialog id="categoryDialog" class="category-dialog">
+        <form method="dialog">
+          <h3>Прораб требует категорию</h3>
+          <div id="categoryChoices" class="category-choices"></div>
+        </form>
+      </dialog>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

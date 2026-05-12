@@ -1,0 +1,14 @@
+{
+  "name": "unostroy",
+  "version": "1.0.0",
+  "description": "Онлайн-карточная стройка для компании друзей.",
+  "main": "dev-server.cjs",
+  "scripts": {
+    "start": "node dev-server.cjs",
+    "dev": "node dev-server.cjs 5173"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true
+}
